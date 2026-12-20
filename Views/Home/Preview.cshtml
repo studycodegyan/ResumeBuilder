@@ -1,0 +1,71 @@
+@model ResumeBuilder.Models.ResumeViewModel
+@{
+    ViewData["Title"] = "Your resume is ready";
+    var skills = Model.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    var contactItems = new[] { Model.Email, Model.Phone, Model.Location }.Where(item => !string.IsNullOrWhiteSpace(item));
+}
+
+<section class="preview-toolbar no-print">
+    <div><a class="back-link" asp-controller="Home" asp-action="Create" asp-route-template="@Model.Template">← Edit your details</a><h1>Your resume is ready.</h1><p>Looking good, @Model.FullName. Print it or save a PDF copy.</p></div>
+    <button class="button button-primary" type="button" onclick="window.print()"><span aria-hidden="true">↓</span> Print / Save as PDF</button>
+</section>
+
+<article class="resume-sheet resume-@Model.Template">
+    <header class="resume-header">
+        <div>
+            <h1>@Model.FullName</h1>
+            <p class="resume-job-title">@Model.JobTitle</p>
+        </div>
+        <div class="resume-contact">
+            @foreach (var item in contactItems)
+            {
+                <span>@item</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Website))
+            {
+                <span>@Model.Website</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.LinkedIn))
+            {
+                <span>@Model.LinkedIn</span>
+            }
+        </div>
+    </header>
+
+    <section class="resume-section">
+        <h2>Profile</h2>
+        <p class="resume-copy">@Model.Summary</p>
+    </section>
+
+    <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="resume-skills">
+            @foreach (var skill in skills)
+            {
+                <span>@skill</span>
+            }
+        </div>
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Experience))
+    {
+        <section class="resume-section">
+            <h2>Experience</h2>
+            @foreach (var line in Model.Experience.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p class="resume-entry">@line</p>
+            }
+        </section>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.Education))
+    {
+        <section class="resume-section">
+            <h2>Education</h2>
+            @foreach (var line in Model.Education.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            {
+                <p class="resume-entry">@line</p>
+            }
+        </section>
+    }
+</article>

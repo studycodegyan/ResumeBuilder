@@ -1,0 +1,70 @@
+@model ResumeBuilder.Models.ResumeViewModel
+@{
+    ViewData["Title"] = "Build your resume";
+    var templateNames = new Dictionary<string, string>
+    {
+        ["modern"] = "Modern",
+        ["classic"] = "Classic",
+        ["minimal"] = "Minimal"
+    };
+}
+
+<section class="builder-heading">
+    <a class="back-link" asp-controller="Home" asp-action="Index">← Back to templates</a>
+    <span class="eyebrow">YOUR RESUME, YOUR STORY</span>
+    <h1>Let's build your resume.</h1>
+    <p>Sample details are filled in—replace them with your own information. Fields marked with * are required.</p>
+</section>
+
+<div class="builder-layout">
+    <form asp-controller="Home" asp-action="Create" method="post" class="resume-form">
+        <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+        <section class="form-card">
+            <div class="form-section-heading"><span class="form-icon">01</span><div><h2>Choose your design</h2><p>You can switch styles any time before you print.</p></div></div>
+            <label asp-for="Template" class="field-label">Resume template</label>
+            <select asp-for="Template" class="form-control template-select">
+                @foreach (var template in templateNames)
+                {
+                    <option value="@template.Key">@template.Value</option>
+                }
+            </select>
+            <span asp-validation-for="Template" class="field-error"></span>
+        </section>
+
+        <section class="form-card">
+            <div class="form-section-heading"><span class="form-icon">02</span><div><h2>Contact information</h2><p>How should a potential employer reach you?</p></div></div>
+            <div class="form-grid">
+                <div class="form-field"><label asp-for="FullName" class="field-label">Full name *</label><input asp-for="FullName" class="form-control" placeholder="e.g. Jordan Davis" autocomplete="name" /><span asp-validation-for="FullName" class="field-error"></span></div>
+                <div class="form-field"><label asp-for="JobTitle" class="field-label">Professional title *</label><input asp-for="JobTitle" class="form-control" placeholder="e.g. Product Designer" /><span asp-validation-for="JobTitle" class="field-error"></span></div>
+                <div class="form-field"><label asp-for="Email" class="field-label">Email address *</label><input asp-for="Email" class="form-control" placeholder="you@example.com" autocomplete="email" /><span asp-validation-for="Email" class="field-error"></span></div>
+                <div class="form-field"><label asp-for="Phone" class="field-label">Phone number</label><input asp-for="Phone" class="form-control" placeholder="+1 (555) 000-0000" autocomplete="tel" /><span asp-validation-for="Phone" class="field-error"></span></div>
+                <div class="form-field"><label asp-for="Location" class="field-label">Location</label><input asp-for="Location" class="form-control" placeholder="City, Country" autocomplete="address-level2" /><span asp-validation-for="Location" class="field-error"></span></div>
+                <div class="form-field"><label asp-for="Website" class="field-label">Website / portfolio</label><input asp-for="Website" class="form-control" placeholder="https://yourportfolio.com" /><span asp-validation-for="Website" class="field-error"></span></div>
+                <div class="form-field form-field-full"><label asp-for="LinkedIn" class="field-label">LinkedIn profile</label><input asp-for="LinkedIn" class="form-control" placeholder="https://linkedin.com/in/yourname" /><span asp-validation-for="LinkedIn" class="field-error"></span></div>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <div class="form-section-heading"><span class="form-icon">03</span><div><h2>Your experience</h2><p>Share the highlights that make you a great fit.</p></div></div>
+            <div class="form-field"><label asp-for="Summary" class="field-label">Professional summary *</label><textarea asp-for="Summary" class="form-control" rows="4" placeholder="Write a short introduction about your experience, strengths, and career goals."></textarea><span asp-validation-for="Summary" class="field-error"></span><small class="field-hint">A few focused sentences work best.</small></div>
+            <div class="form-field"><label asp-for="Skills" class="field-label">Key skills *</label><input asp-for="Skills" class="form-control" placeholder="Project management, UX research, Figma, communication" /><span asp-validation-for="Skills" class="field-error"></span><small class="field-hint">Separate each skill with a comma.</small></div>
+            <div class="form-field"><label asp-for="Experience" class="field-label">Work experience</label><textarea asp-for="Experience" class="form-control" rows="5" placeholder="Senior Designer | Acme Studio | 2021–Present&#10;Led a redesign that improved customer engagement by 35%.&#10;&#10;Designer | Bright Co. | 2018–2021&#10;Built accessible digital experiences for a range of clients."></textarea><span asp-validation-for="Experience" class="field-error"></span><small class="field-hint">Put each role and achievement on a new line.</small></div>
+            <div class="form-field"><label asp-for="Education" class="field-label">Education</label><textarea asp-for="Education" class="form-control" rows="3" placeholder="B.A. Graphic Design | State University | 2018"></textarea><span asp-validation-for="Education" class="field-error"></span></div>
+        </section>
+
+        <div class="form-actions"><a class="button button-quiet" asp-controller="Home" asp-action="Index">Cancel</a><button type="submit" class="button button-primary">Create my resume <span aria-hidden="true">→</span></button></div>
+    </form>
+
+    <aside class="builder-aside">
+        <div class="aside-card">
+            <span class="aside-sparkle">✦</span>
+            <h3>A few tips for a great resume</h3>
+            <ul><li>Keep your summary clear and specific.</li><li>Lead with achievements, not just duties.</li><li>Use keywords relevant to your role.</li><li>Proofread before saving your PDF.</li></ul>
+        </div>
+        <div class="privacy-note"><span>◎</span><p>Your details aren't stored. Save a PDF copy of your resume before you leave.</p></div>
+    </aside>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

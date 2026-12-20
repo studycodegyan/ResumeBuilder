@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Build a resume that opens doors";
+}
+
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</span>
+        <h1>A resume that gets you <span>noticed.</span></h1>
+        <p>Choose a design, add your experience, and create a polished resume you can print or save as a PDF.</p>
+        <a class="button button-primary hero-button" href="#templates">Explore templates <span aria-hidden="true">↓</span></a>
+        <div class="hero-proof"><span class="proof-stars">★★★★★</span><span>Simple, professional, and yours in minutes</span></div>
+    </div>
+    <div class="hero-art" aria-label="Preview of a professionally designed resume">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="floating-note"><span class="note-check">✓</span> Ready for your next role</div>
+        <div class="hero-paper">
+            <div class="paper-topline"></div>
+            <div class="paper-heading">
+                <span class="paper-avatar">JD</span>
+                <div><i class="paper-line paper-name"></i><i class="paper-line paper-role"></i></div>
+            </div>
+            <i class="paper-section"></i><i class="paper-line paper-wide"></i><i class="paper-line paper-medium"></i>
+            <div class="paper-columns"><div><i class="paper-section"></i><i class="paper-line"></i><i class="paper-line paper-medium"></i><i class="paper-line paper-short"></i></div><div><i class="paper-section"></i><i class="paper-line"></i><i class="paper-line paper-medium"></i><i class="paper-line paper-short"></i></div></div>
+            <i class="paper-section"></i><i class="paper-line paper-wide"></i><i class="paper-line paper-medium"></i>
+        </div>
+        <div class="art-sparkle sparkle-one">✦</div><div class="art-sparkle sparkle-two">✦</div>
+    </div>
+</section>
+
+<section class="template-section" id="templates">
+    <div class="section-heading">
+        <div><span class="eyebrow">MADE FOR YOUR MOMENT</span><h2>Pick your resume style</h2></div>
+        <p>Every template is thoughtfully designed to make your experience shine.</p>
+    </div>
+    <div class="template-grid">
+        <a class="template-card" asp-controller="Home" asp-action="Create" asp-route-template="modern" aria-label="Choose the Modern resume template">
+            <div class="template-preview preview-modern">
+                <div class="mini-resume">
+                    <div class="mini-modern-header"><b></b><span><i></i><i></i></span></div>
+                    <div class="mini-modern-body"><aside><i></i><i></i><i></i><i></i><i></i></aside><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <span class="template-badge">POPULAR</span>
+            </div>
+            <div class="template-info"><div><h3>Modern</h3><p>Clean lines, confident color</p></div><span class="card-arrow">↗</span></div>
+        </a>
+        <a class="template-card" asp-controller="Home" asp-action="Create" asp-route-template="classic" aria-label="Choose the Classic resume template">
+            <div class="template-preview preview-classic">
+                <div class="mini-resume">
+                    <div class="mini-classic-header"><b></b><i></i></div>
+                    <div class="mini-classic-content"><i></i><i></i><i></i><hr><i></i><i></i><i></i><hr><i></i><i></i></div>
+                </div>
+            </div>
+            <div class="template-info"><div><h3>Classic</h3><p>Timeless, polished, dependable</p></div><span class="card-arrow">↗</span></div>
+        </a>
+        <a class="template-card" asp-controller="Home" asp-action="Create" asp-route-template="minimal" aria-label="Choose the Minimal resume template">
+            <div class="template-preview preview-minimal">
+                <div class="mini-resume">
+                    <div class="mini-minimal-header"><b></b><i></i></div>
+                    <div class="mini-minimal-content"><i></i><i></i><i></i><i></i><i></i><hr><i></i><i></i><i></i><hr><i></i></div>
+                </div>
+            </div>
+            <div class="template-info"><div><h3>Minimal</h3><p>Simple, focused, and elegant</p></div><span class="card-arrow">↗</span></div>
+        </a>
+    </div>
+</section>
+
+<section class="steps-strip">
+    <div><span class="step-number">01</span><span><b>Choose a template</b><small>Start with a style you love</small></span></div>
+    <span class="step-divider"></span>
+    <div><span class="step-number">02</span><span><b>Add your details</b><small>Tell your career story</small></span></div>
+    <span class="step-divider"></span>
+    <div><span class="step-number">03</span><span><b>Print or save as PDF</b><small>Take your next step</small></span></div>
+</section>
